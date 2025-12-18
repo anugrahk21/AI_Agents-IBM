@@ -10,3 +10,16 @@ llm=pipeline("text-generation",
 # Here, we are creating a text generation pipeline using the "google/flan-t5-base" model with a maximum output length of 128 tokens.
 # The resulting pipeline object is stored in the variable llm, which can be used to generate text based on input prompts.
 
+
+print("AI Agent (type 'exit' to quit)")
+
+while True:
+    user_input=input("You: ")
+    if user_input.lower()=="exit":
+        print("Agent: Bye!")
+        break
+    prompt=f"Answer the following question: {user_input}"
+    response=llm(prompt)
+    response_text=response[0]['generated_text']
+    
+    print(f"Agent: {response_text}")
